@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marathon Skills 2026 – About Marathon Skills 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f2ee;
+    --dark: #2a2a2a;
+    --header-bg: #3d3d3d;
+    --footer-bg: #4a4a4a;
+    --accent: #e8a020;
+    --accent2: #c0392b;
+    --btn-outline: #5a5a5a;
+    --white: #ffffff;
+    --light-gray: #e8e6e1;
+    --mid-gray: #888;
+    --text: #333;
+    --border: #ccc;
+    --table-head: #ddd;
+    --table-row-alt: #f9f9f9;
+    --runner-blue: #4a7ab5;
+    --runner-green: #2ecc71;
+    --runner-red: #e74c3c;
+    --runner-orange: #e67e22;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* PAGE SYSTEM */
+  .page { display: none; flex-direction: column; min-height: 100vh; }
+  .page.active { display: flex; }
+
+  /* HEADER */
+  .app-header {
+    background: var(--header-bg);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    height: 52px;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .app-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: var(--white);
+    flex: 1;
+    text-align: center;
+  }
+
+  .btn-back {
+    background: #888;
+    color: white;
+    border: none;
+    padding: 5px 14px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: 3px;
+  }
+  .btn-back:hover { background: #666; }
+
+  .nav-btns { display: flex; gap: 8px; }
+  .btn-nav {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 5px 14px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-weight: 500;
+  }
+  .btn-nav:hover { background: #d4900a; }
+  .btn-nav.outline {
+    background: transparent;
+    border: 1.5px solid #aaa;
+    color: #ddd;
+  }
+  .btn-nav.outline:hover { background: rgba(255,255,255,0.1); }
+
+  /* FOOTER */
+  .app-footer {
+    background: var(--footer-bg);
+    color: #ddd;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .btn-login {
+    position: absolute;
+    right: 16px;
+    background: #5a5a5a;
+    color: white;
+    border: 1.5px solid #888;
+    padding: 5px 14px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 3px;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-login:hover { background: #444; }
+  .btn-logout {
+    position: absolute;
+    right: 16px;
+    background: transparent;
+    color: #ddd;
+    border: 1.5px solid #888;
+    padding: 5px 14px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 3px;
+  }
+  .btn-logout:hover { background: rgba(255,255,255,0.1); }
+
+  /* MAIN CONTENT AREA */
+  .page-content {
+    flex: 1;
+    padding: 24px 32px;
+    overflow-y: auto;
+  }
+
+  /* ===== PAGE 1 - HOME ===== */
+  .home-title {
+    font-family: 'PT Serif', serif;
+    font-size: 26px;
+    text-align: center;
+    color: var(--dark);
+    margin-bottom: 24px;
+  }
+
+  .home-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 20px;
+  }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .photo-box {
+    background: #ddd;
+    border: 1px solid #bbb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    font-size: 14px;
+    font-style: italic;
+    overflow: hidden;
+  }
+
+  .photo-box-large { height: 140px; }
+  .photo-box-small { height: 100px; }
+
+  .photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .photo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .home-text { font-family: 'PT Serif', serif; font-size: 14px; line-height: 1.7; color: var(--dark); }
+  .home-text p { margin-bottom: 14px; }
+  .home-text strong { font-weight: 700; }
+
+  /* ===== PAGE 2 - REGISTER ===== */
+  .form-page-title {
+    font-family: 'PT Serif', serif;
+    font-size: 24px;
+    text-align: center;
+    margin-bottom: 6px;
+    color: var(--dark);
+  }
+  .form-page-subtitle {
+    text-align: center;
+    font-size: 13px;
+    color: var(--mid-gray);
+    margin-bottom: 24px;
+  }
+
+  .reg-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 750px;
+    margin: 0 auto;
+  }
+
+  .form-left, .form-right { display: flex; flex-direction: column; gap: 12px; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    align-items: center;
+    gap: 10px;
+  }
+  .form-row label {
+    text-align: right;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dark);
+  }
+  .form-row input, .form-row select {
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    border-radius: 3px;
+    background: white;
+    width: 100%;
+  }
+  .form-row input:focus, .form-row select:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .photo-upload-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .photo-preview {
+    width: 100px;
+    height: 100px;
+    background: #ddd;
+    border: 1px solid #bbb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: #888;
+    font-style: italic;
+    overflow: hidden;
+  }
+  .photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+  .file-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+    align-items: center;
+    font-size: 12px;
+    width: 100%;
+  }
+  .file-row input[type="text"] {
+    border: 1px solid var(--border);
+    padding: 5px 8px;
+    font-size: 12px;
+    border-radius: 3px;
+    background: #f5f5f5;
+  }
+  .btn-browse {
+    background: #e0e0e0;
+    border: 1px solid #bbb;
+    padding: 5px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .btn-primary {
+    background: #d0d0d0;
+    border: 1px solid #aaa;
+    padding: 8px 24px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-weight: 500;
+  }
+  .btn-primary:hover { background: #bbb; }
+
+  .btn-secondary {
+    background: #e8e8e8;
+    border: 1px solid #bbb;
+    padding: 8px 24px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: 3px;
+  }
+  .btn-secondary:hover { background: #ddd; }
+
+  /* ===== PAGE 3 - BMI ===== */
+  .bmi-page-title {
+    font-family: 'PT Serif', serif;
+    font-size: 24px;
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--dark);
+  }
+
+  .bmi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .bmi-info {
+    font-size: 13px;
+    color: var(--mid-gray);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .gender-btns { display: flex; gap: 20px; margin-bottom: 16px; }
+  .gender-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    transition: border-color 0.2s;
+  }
+  .gender-btn.selected { border-color: var(--dark); }
+  .gender-btn svg { width: 40px; height: 60px; }
+  .gender-btn span { font-size: 12px; font-weight: 500; }
+
+  .bmi-input-row {
+    display: grid;
+    grid-template-columns: 60px auto 30px;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .bmi-input-row input {
+    border: 1px solid var(--border);
+    padding: 5px 8px;
+    width: 70px;
+    font-size: 13px;
+    border-radius: 3px;
+    text-align: center;
+  }
+
+  .bmi-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .bmi-figure-container { position: relative; width: 120px; height: 160px; }
+  .bmi-figure-container svg { width: 100%; height: 100%; }
+
+  .bmi-category {
+    font-family: 'PT Serif', serif;
+    font-size: 20px;
+    color: var(--dark);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .bmi-value {
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--dark);
+  }
+
+  .bmi-scale {
+    width: 100%;
+    margin-top: 8px;
+  }
+  .bmi-bar {
+    height: 14px;
+    display: flex;
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bmi-seg { height: 100%; }
+  .seg-low { background: #e67e22; flex: 18; }
+  .seg-normal { background: #2ecc71; flex: 7; }
+  .seg-over { background: #f39c12; flex: 5; }
+  .seg-obese { background: #e74c3c; flex: 10; }
+
+  .bmi-marker {
+    position: absolute;
+    top: -6px;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 10px solid var(--dark);
+    transition: left 0.4s;
+  }
+
+  .bmi-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--mid-gray);
+    margin-top: 4px;
+  }
+
+  /* ===== PAGE 4 / ADMIN PAGE 3 - USER LIST ===== */
+  .list-title {
+    font-family: 'PT Serif', serif;
+    font-size: 22px;
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--dark);
+  }
+
+  .list-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    gap: 20px;
+  }
+
+  .btn-add {
+    background: white;
+    border: 1.5px solid #aaa;
+    padding: 8px 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: 3px;
+    white-space: nowrap;
+    line-height: 1.4;
+    text-align: center;
+  }
+  .btn-add:hover { background: #f0f0f0; }
+
+  .filter-area {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 12px;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .filter-area select, .filter-area input {
+    border: 1px solid var(--border);
+    padding: 5px 8px;
+    font-size: 13px;
+    border-radius: 3px;
+    background: white;
+    min-width: 140px;
+  }
+
+  .btn-refresh {
+    grid-column: 2;
+    background: #5a5a5a;
+    color: white;
+    border: none;
+    padding: 6px 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: 3px;
+    width: fit-content;
+  }
+  .btn-refresh:hover { background: #444; }
+
+  .total-count { font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+
+  .users-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .users-table th {
+    background: var(--table-head);
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 1px solid #bbb;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .users-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #e0e0e0;
+    color: var(--text);
+  }
+  .users-table tr:nth-child(even) td { background: var(--table-row-alt); }
+  .users-table tr:hover td { background: #eef; }
+
+  .btn-edit {
+    background: #e0e0e0;
+    border: 1px solid #bbb;
+    padding: 3px 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 3px;
+  }
+  .btn-edit:hover { background: #ccc; }
+
+  /* ===== ADMIN LOGIN PAGE ===== */
+  .auth-box {
+    max-width: 420px;
+    margin: 40px auto;
+  }
+  .auth-title {
+    font-family: 'PT Serif', serif;
+    font-size: 22px;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .auth-subtitle {
+    font-size: 13px;
+    color: var(--mid-gray);
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .auth-form-row {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .auth-form-row label { text-align: right; font-weight: 600; font-size: 13px; }
+  .auth-form-row input {
+    border: 1px solid var(--border);
+    padding: 7px 10px;
+    font-size: 13px;
+    border-radius: 3px;
+    font-family: 'Montserrat', sans-serif;
+    width: 100%;
+  }
+  .auth-error {
+    color: var(--accent2);
+    font-size: 12px;
+    text-align: center;
+    margin-top: -8px;
+    margin-bottom: 12px;
+    min-height: 18px;
+  }
+
+  /* ===== ADMIN EDIT PAGE ===== */
+  .edit-title {
+    font-family: 'PT Serif', serif;
+    font-size: 22px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .edit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .edit-section-title {
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--dark);
+  }
+  .edit-note {
+    font-size: 12px;
+    color: var(--mid-gray);
+    text-align: center;
+    font-style: italic;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+  .edit-form-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .edit-form-row label { text-align: right; }
+  .edit-form-row input, .edit-form-row select {
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    border-radius: 3px;
+    width: 100%;
+  }
+  .edit-email {
+    font-size: 13px;
+    color: var(--mid-gray);
+    font-style: italic;
+    padding: 6px 0;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #333;
+    color: white;
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-size: 13px;
+    transition: transform 0.3s;
+    z-index: 999;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* MODAL ADD USER */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white;
+    border-radius: 6px;
+    padding: 28px 32px;
+    max-width: 440px;
+    width: 100%;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  }
+  .modal h3 {
+    font-family: 'PT Serif', serif;
+    font-size: 18px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ADD USER MODAL -->
+<div class="modal-overlay" id="addUserModal">
+  <div class="modal">
+    <h3>Добавление нового участника</h3>
+    <div class="edit-form-row">
+      <label>Имя:</label>
+      <input type="text" id="newFirstName" placeholder="Имя">
+    </div>
+    <div class="edit-form-row">
+      <label>Фамилия:</label>
+      <input type="text" id="newLastName" placeholder="Фамилия">
+    </div>
+    <div class="edit-form-row">
+      <label>Email:</label>
+      <input type="email" id="newEmail" placeholder="email@example.com">
+    </div>
+    <div class="edit-form-row">
+      <label>Роль:</label>
+      <select id="newRole">
+        <option value="Бегун">Бегун</option>
+        <option value="Координатор">Координатор</option>
+      </select>
+    </div>
+    <div class="form-actions">
+      <button class="btn-primary" onclick="saveNewUser()">Добавить</button>
+      <button class="btn-secondary" onclick="closeAddModal()">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PAGE 1: HOME ===================== -->
+<div class="page active" id="page-home">
+  <div class="app-header">
+    <div style="width:60px"></div>
+    <div class="app-title">MARATHON SKILLS 2026</div>
+    <div class="nav-btns">
+      <button class="btn-nav outline" onclick="goTo('page-participants')">Список участников</button>
+      <button class="btn-nav" onclick="goTo('page-register')">Регистрация</button>
+    </div>
+  </div>
+  <div class="page-content">
+    <h2 class="home-title">Информация о Marathon Skills 2026</h2>
+    <div class="home-grid">
+      <div class="photo-grid">
+        <div class="photo-box photo-box-large">
+          <img src="https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?w=400&q=80" alt="Marathon" onerror="this.style.display='none';this.parentNode.innerHTML='<span>Photo</span>'">
+        </div>
+        <div class="photo-row">
+          <div class="photo-box photo-box-small">
+            <img src="https://images.unsplash.com/photo-1587280501635-68a0e82cd5ff?w=300&q=80" alt="Runners" onerror="this.style.display='none';this.parentNode.innerHTML='<span>Photo</span>'">
+          </div>
+          <div class="photo-box photo-box-small" style="background:#eee;border:1px solid #bbb;"></div>
+        </div>
+        <div class="photo-row">
+          <div class="photo-box photo-box-small" style="background:#e8e8e8;border:1px solid #bbb;"></div>
+          <div class="photo-box photo-box-small" style="background:#e0e0e0;border:1px solid #bbb;"></div>
+        </div>
+      </div>
+      <div class="home-text">
+        <p>Марафон — это не просто забег на дистанцию <strong>42,195 км</strong>. Это ежегодный ритуал, который объединяет профессиональных атлетов, любителей и тысячи зрителей в едином порыве воли и выносливости.</p>
+        <p>Примерно на <strong>30–35 километре</strong> многие бегуны сталкиваются с явлением, которое называют «стеной». В этот момент запасы гликогена в мышцах истощаются, и организм начинает требовать немедленной остановки. Преодоление этого барьера — это уже не вопрос физики, а вопрос чистого упрямства и силы духа.</p>
+        <p>Раз в году целые мегаполисы перекрывают движение, чтобы отдать улицы бегунам. Для участников это уникальный шанс увидеть город без машин: пробежать по мосту <u>Верразано</u> в Нью-Йорке или мимо Бранденбургских ворот в Берлине под крики тысяч болельщиков.</p>
+      </div>
+    </div>
+  </div>
+  <div class="app-footer">
+    <span id="timer-home"></span>
+    <button class="btn-login" onclick="goTo('page-admin-login')">LOGIN 🔒</button>
+  </div>
+</div>
+
+<!-- ===================== PAGE 2: REGISTER ===================== -->
+<div class="page" id="page-register">
+  <div class="app-header">
+    <button class="btn-back" onclick="goTo('page-home')">Назад</button>
+    <div class="app-title">MARATHON SKILLS 2026</div>
+    <div style="width:60px"></div>
+  </div>
+  <div class="page-content">
+    <h2 class="form-page-title">Регистрация бегуна</h2>
+    <p class="form-page-subtitle">Пожалуйста заполните всю информацию, чтобы зарегистрироваться в качестве бегуна</p>
+    <div class="reg-form-grid">
+      <div class="form-left">
+        <div class="form-row">
+          <label>Email:</label>
+          <input type="email" id="reg-email" placeholder="Email">
+        </div>
+        <div class="form-row">
+          <label>Пароль:</label>
+          <input type="password" id="reg-password" placeholder="Пароль">
+        </div>
+        <div class="form-row">
+          <label>Повторите пароль:</label>
+          <input type="password" id="reg-password2" placeholder="Повторите пароль">
+        </div>
+        <div class="form-row">
+          <label>Имя:</label>
+          <input type="text" id="reg-name" placeholder="Имя">
+        </div>
+        <div class="form-row">
+          <label>Фамилия:</label>
+          <input type="text" id="reg-surname" placeholder="Фамилия">
+        </div>
+        <div class="form-row">
+          <label>Пол:</label>
+          <select id="reg-gender">
+            <option>Мужской</option>
+            <option>Женский</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-right">
+        <div class="photo-upload-area">
+          <div class="photo-preview" id="reg-photo-preview"><span>Фото</span></div>
+          <div style="width:100%">
+            <div style="font-size:12px;margin-bottom:4px;font-weight:500;">Фото файл:</div>
+            <div class="file-row">
+              <input type="text" id="reg-filename" value="Photo_logo.jpg" readonly>
+              <label class="btn-browse" for="reg-file-input">Просмотр...</label>
+              <input type="file" id="reg-file-input" accept="image/*" style="display:none" onchange="handlePhotoUpload(this)">
+            </div>
+          </div>
+        </div>
+        <div class="form-row" style="margin-top:10px;">
+          <label>Дата рождения:</label>
+          <input type="date" id="reg-dob" value="1978-07-16">
+        </div>
+        <div class="form-row">
+          <label>Страна:</label>
+          <select id="reg-country">
+            <option>Russia</option>
+            <option>Kazakhstan</option>
+            <option>Germany</option>
+            <option>France</option>
+            <option>USA</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-primary" onclick="registerUser()">Регистрация</button>
+      <button class="btn-secondary" onclick="goTo('page-home')">Отмена</button>
+    </div>
+  </div>
+  <div class="app-footer">
+    <span id="timer-register"></span>
+  </div>
+</div>
+
+<!-- ===================== PAGE 3: BMI ===================== -->
+<div class="page" id="page-bmi">
+  <div class="app-header">
+    <button class="btn-back" onclick="goTo('page-register')">Назад</button>
+    <div class="app-title">BMI calculator</div>
+    <button class="btn-nav" onclick="saveBMI()">Сохранить</button>
+  </div>
+  <div class="page-content">
+    <h2 class="bmi-page-title">BMI калькулятор</h2>
+    <div class="bmi-grid">
+      <div>
+        <p class="bmi-info">Информация о том что такое BMI и как калькулятор работает</p>
+        <div class="gender-btns">
+          <div class="gender-btn selected" id="gender-male" onclick="selectGender('male')">
+            <svg viewBox="0 0 40 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="8" r="7" fill="#555"/>
+              <rect x="14" y="16" width="12" height="22" rx="3" fill="#555"/>
+              <rect x="14" y="34" width="5" height="18" rx="2" fill="#555"/>
+              <rect x="21" y="34" width="5" height="18" rx="2" fill="#555"/>
+              <rect x="8" y="16" width="5" height="16" rx="2" fill="#555"/>
+              <rect x="27" y="16" width="5" height="16" rx="2" fill="#555"/>
+            </svg>
+            <span>Мужской</span>
+          </div>
+          <div class="gender-btn" id="gender-female" onclick="selectGender('female')">
+            <svg viewBox="0 0 40 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="8" r="7" fill="#888"/>
+              <path d="M12 16 Q12 28 20 30 Q28 28 28 16 Z" fill="#888"/>
+              <rect x="15" y="28" width="4" height="20" rx="2" fill="#888"/>
+              <rect x="21" y="28" width="4" height="20" rx="2" fill="#888"/>
+              <rect x="7" y="16" width="5" height="14" rx="2" fill="#888"/>
+              <rect x="28" y="16" width="5" height="14" rx="2" fill="#888"/>
+            </svg>
+            <span>Женский</span>
+          </div>
+        </div>
+        <div class="bmi-input-row">
+          <label>Рост:</label>
+          <input type="number" id="bmi-height" value="170" min="100" max="250">
+          <span>см</span>
+        </div>
+        <div class="bmi-input-row">
+          <label>Вес:</label>
+          <input type="number" id="bmi-weight" value="70" min="30" max="300">
+          <span>кг</span>
+        </div>
+        <div class="form-actions" style="justify-content:flex-start;margin-top:16px;">
+          <button class="btn-primary" onclick="calcBMI()">Рассчитать</button>
+          <button class="btn-secondary" onclick="goTo('page-home')">Отмена</button>
+        </div>
+      </div>
+      <div class="bmi-right">
+        <div class="bmi-figure-container" id="bmi-figure">
+          <svg viewBox="0 0 100 160" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="20" r="16" fill="#555"/>
+            <rect x="30" y="38" width="40" height="60" rx="8" fill="#555"/>
+            <rect x="18" y="40" width="14" height="45" rx="7" fill="#555"/>
+            <rect x="68" y="40" width="14" height="45" rx="7" fill="#555"/>
+            <rect x="32" y="94" width="14" height="55" rx="7" fill="#555"/>
+            <rect x="54" y="94" width="14" height="55" rx="7" fill="#555"/>
+          </svg>
+        </div>
+        <div class="bmi-category" id="bmi-category">Здоровый</div>
+        <div class="bmi-value" id="bmi-value">24.2</div>
+        <div class="bmi-scale">
+          <div class="bmi-bar" id="bmi-bar">
+            <div class="bmi-seg seg-low"></div>
+            <div class="bmi-seg seg-normal"></div>
+            <div class="bmi-seg seg-over"></div>
+            <div class="bmi-seg seg-obese"></div>
+            <div class="bmi-marker" id="bmi-marker" style="left:50%"></div>
+          </div>
+          <div class="bmi-labels">
+            <span>Недостаточный</span>
+            <span>Здоровый</span>
+            <span>Избыточный</span>
+            <span>Ожирение</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="app-footer">
+    <span id="bmi-user-name">ФИО</span>
+  </div>
+</div>
+
+<!-- ===================== PAGE 4: PARTICIPANTS ===================== -->
+<div class="page" id="page-participants">
+  <div class="app-header">
+    <button class="btn-back" onclick="goTo('page-home')">Назад</button>
+    <div class="app-title">MARATHON SKILLS 2026</div>
+    <div style="width:60px"></div>
+  </div>
+  <div class="page-content">
+    <h2 class="list-title">Список зарегистрированных пользователей</h2>
+    <div class="list-controls">
+      <div></div>
+      <div class="filter-area">
+        <span>Фильтр по ролям:</span>
+        <select id="p-filter-role" onchange="filterParticipants()">
+          <option value="">Все роли</option>
+          <option value="Бегун">Бегун</option>
+          <option value="Координатор">Координатор</option>
+        </select>
+        <span>Сортировать по:</span>
+        <select id="p-sort" onchange="filterParticipants()">
+          <option value="name">Имени</option>
+          <option value="surname">Фамилии</option>
+          <option value="email">Email</option>
+        </select>
+        <span>Поиск:</span>
+        <input type="text" id="p-search" placeholder="Поиск" oninput="filterParticipants()">
+        <button class="btn-refresh" onclick="filterParticipants()">Обновить</button>
+      </div>
+    </div>
+    <div class="total-count">Всего пользователей: <span id="p-total">0</span></div>
+    <table class="users-table">
+      <thead>
+        <tr>
+          <th>ИМЯ</th>
+          <th>Фамилия</th>
+          <th>Email</th>
+          <th>роль</th>
+        </tr>
+      </thead>
+      <tbody id="p-tbody"></tbody>
+    </table>
+  </div>
+  <div class="app-footer">
+    <span id="timer-participants"></span>
+  </div>
+</div>
+
+<!-- ===================== ADMIN PAGE 2: LOGIN ===================== -->
+<div class="page" id="page-admin-login">
+  <div class="app-header">
+    <button class="btn-back" onclick="goTo('page-home')">Назад</button>
+    <div class="app-title">MARATHON SKILLS 2026</div>
+    <div style="width:60px"></div>
+  </div>
+  <div class="page-content">
+    <div class="auth-box">
+      <h2 class="auth-title">Форма авторизации</h2>
+      <p class="auth-subtitle">Пожалуйста, авторизуйтесь в системе, используя ваш логин и пароль.</p>
+      <div class="auth-form-row">
+        <label>Login:</label>
+        <input type="text" id="admin-login" placeholder="Enter your login">
+      </div>
+      <div class="auth-form-row">
+        <label>Password:</label>
+        <input type="password" id="admin-password" placeholder="Enter your password" onkeydown="if(event.key==='Enter')adminLogin()">
+      </div>
+      <div class="auth-error" id="auth-error"></div>
+      <div class="form-actions">
+        <button class="btn-primary" onclick="adminLogin()">Login</button>
+        <button class="btn-secondary" onclick="goTo('page-home')">Cancel</button>
+      </div>
+    </div>
+  </div>
+  <div class="app-footer">
+    <span id="timer-admin-login"></span>
+  </div>
+</div>
+
+<!-- ===================== ADMIN PAGE 3: USER MANAGEMENT ===================== -->
+<div class="page" id="page-admin-users">
+  <div class="app-header">
+    <button class="btn-back" onclick="goTo('page-admin-login')">Назад</button>
+    <div class="app-title">MARATHON SKILLS 2026</div>
+    <div style="width:60px"></div>
+  </div>
+  <div class="page-content">
+    <h2 class="list-title">Список зарегистрированных пользователей</h2>
+    <div class="list-controls">
+      <button class="btn-add" onclick="openAddModal()">+ Добавление<br>нового</button>
+      <div class="filter-area">
+        <span>Фильтр по ролям:</span>
+        <select id="a-filter-role" onchange="filterAdminUsers()">
+          <option value="">Все роли</option>
+          <option value="Бегун">Бегун</option>
+          <option value="Координатор">Координатор</option>
+        </select>
+        <span>Сортировать по:</span>
+        <select id="a-sort" onchange="filterAdminUsers()">
+          <option value="name">Имени</option>
+          <option value="surname">Фамилии</option>
+          <option value="email">Email</option>
+        </select>
+        <span>Поиск:</span>
+        <input type="text" id="a-search" placeholder="Поиск" oninput="filterAdminUsers()">
+        <button class="btn-refresh" onclick="filterAdminUsers()">Обновить</button>
+      </div>
+    </div>
+    <div class="total-count">Всего пользователей: <span id="a-total">0</span></div>
+    <table class="users-table">
+      <thead>
+        <tr>
+          <th>ИМЯ</th>
+          <th>Фамилия</th>
+          <th>Email</th>
+          <th>роль</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="a-tbody"></tbody>
+    </table>
+  </div>
+  <div class="app-footer">
+    <span id="timer-admin-users"></span>
+    <button class="btn-logout" onclick="adminLogout()">Logout</button>
+  </div>
+</div>
+
+<!-- ===================== ADMIN PAGE 4: EDIT USER ===================== -->
+<div class="page" id="page-admin-edit">
+  <div class="app-header">
+    <button class="btn-back" onclick="goTo('page-admin-users')">Назад</button>
+    <div class="app-title">MARATHON SKILLS 2026</div>
+    <div style="width:60px"></div>
+  </div>
+  <div class="page-content">
+    <h2 class="edit-title">Редактирование пользователя</h2>
+    <div class="edit-grid">
+      <div>
+        <div class="edit-form-row">
+          <label>Email:</label>
+          <div class="edit-email" id="edit-email-display">the.email@address.com</div>
+        </div>
+        <div class="edit-form-row">
+          <label>Имя:</label>
+          <input type="text" id="edit-name" placeholder="Имя">
+        </div>
+        <div class="edit-form-row">
+          <label>Фамилия:</label>
+          <input type="text" id="edit-surname" placeholder="Фамилия">
+        </div>
+        <div class="edit-form-row">
+          <label>Роль:</label>
+          <select id="edit-role">
+            <option value="Бегун">Бегун</option>
+            <option value="Координатор">Координатор</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <div class="edit-section-title">Смена пароля</div>
+        <p class="edit-note">Оставьте эти поля, незаполненными,<br>если вы не хотите изменять пароль.</p>
+        <div class="edit-form-row">
+          <label>Пароль:</label>
+          <input type="password" id="edit-password" placeholder="Password">
+        </div>
+        <div class="edit-form-row">
+          <label>повтор пароля:</label>
+          <input type="password" id="edit-password2" placeholder="Re-enter password">
+        </div>
+      </div>
+    </div>
+    <div class="form-actions" style="margin-top:24px;">
+      <button class="btn-primary" onclick="saveEditUser()">Сохранить</button>
+      <button class="btn-secondary" onclick="goTo('page-admin-users')">Отмена</button>
+    </div>
+  </div>
+  <div class="app-footer">
+    <span id="timer-admin-edit"></span>
+  </div>
+</div>
+
+<script>
+// ========================= DATA =========================
+let users = [
+  { id:1, name:'First',  surname:'User1', email:'first@email.com',  password:'pass1', role:'Координатор', gender:'Мужской', country:'Russia', dob:'1990-01-01', bmi:null },
+  { id:2, name:'Second', surname:'User2', email:'second@email.com', password:'pass2', role:'Координатор', gender:'Женский', country:'Russia', dob:'1985-05-10', bmi:null },
+  { id:3, name:'Third',  surname:'User3', email:'third@email.com',  password:'pass3', role:'Координатор', gender:'Мужской', country:'Germany', dob:'1992-03-22', bmi:null },
+  { id:4, name:'Fourth', surname:'User4', email:'fourth@email.com', password:'pass4', role:'Бегун',       gender:'Мужской', country:'France', dob:'1988-07-15', bmi:null },
+  { id:5, name:'Fifth',  surname:'User5', email:'fifth@email.com',  password:'pass5', role:'Бегун',       gender:'Женский', country:'USA', dob:'1995-11-30', bmi:null },
+  { id:6, name:'Sixth',  surname:'User6', email:'sixth@email.com',  password:'pass6', role:'Бегун',       gender:'Мужской', country:'Kazakhstan', dob:'1991-09-05', bmi:null },
+];
+let nextId = 7;
+let editingUserId = null;
+let currentRegUser = null;
+let selectedGender = 'male';
+
+// ========================= NAVIGATION =========================
+function goTo(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  document.title = getTitle(pageId);
+  if (pageId === 'page-participants') renderParticipants();
+  if (pageId === 'page-admin-users') renderAdminUsers();
+}
+
+function getTitle(id) {
+  const titles = {
+    'page-home': 'Marathon Skills 2026 – About Marathon Skills 2026',
+    'page-register': 'Marathon Skills 2026 – Register',
+    'page-bmi': 'BMI calculator',
+    'page-participants': 'Marathon Skills 2026 – User management',
+    'page-admin-login': 'Marathon Skills 2026 – Login',
+    'page-admin-users': 'Marathon Skills 2026 – User management',
+    'page-admin-edit': 'Marathon Skills 2026 – Edit a user',
+  };
+  return titles[id] || 'Marathon Skills 2026';
+}
+
+// ========================= TIMER =========================
+const MARATHON_DATE = new Date('2026-06-15T09:00:00');
+
+function formatTimer() {
+  const now = new Date();
+  const diff = MARATHON_DATE - now;
+  if (diff <= 0) return 'Марафон начался!';
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  return `${days} дней ${hours} часов и${mins} минут до старта марафона!`;
+}
+
+const timerIds = ['timer-home','timer-register','timer-participants','timer-admin-login','timer-admin-users','timer-admin-edit'];
+function updateTimers() {
+  const t = formatTimer();
+  timerIds.forEach(id => { const el = document.getElementById(id); if(el) el.textContent = t; });
+}
+updateTimers();
+setInterval(updateTimers, 60000);
+
+// ========================= REGISTER =========================
+function handlePhotoUpload(input) {
+  if (input.files && input.files[0]) {
+    const file = input.files[0];
+    document.getElementById('reg-filename').value = file.name;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const prev = document.getElementById('reg-photo-preview');
+      prev.innerHTML = `<img src="${e.target.result}" alt="photo">`;
+    };
+    reader.readAsDataURL(file);
+  }
+}
+
+function registerUser() {
+  const email = document.getElementById('reg-email').value.trim();
+  const password = document.getElementById('reg-password').value;
+  const password2 = document.getElementById('reg-password2').value;
+  const name = document.getElementById('reg-name').value.trim();
+  const surname = document.getElementById('reg-surname').value.trim();
+  const gender = document.getElementById('reg-gender').value;
+  const dob = document.getElementById('reg-dob').value;
+  const country = document.getElementById('reg-country').value;
+
+  if (!email || !password || !name || !surname) { showToast('Заполните все обязательные поля'); return; }
+  if (password !== password2) { showToast('Пароли не совпадают'); return; }
+  if (users.find(u => u.email === email)) { showToast('Пользователь с таким email уже существует'); return; }
+
+  const newUser = { id: nextId++, name, surname, email, password, role: 'Бегун', gender, country, dob, bmi: null };
+  users.push(newUser);
+  currentRegUser = newUser;
+  document.getElementById('bmi-user-name').textContent = `${name} ${surname}`;
+  showToast('Регистрация успешна!');
+  goTo('page-bmi');
+}
+
+// ========================= BMI =========================
+function selectGender(g) {
+  selectedGender = g;
+  document.getElementById('gender-male').classList.toggle('selected', g === 'male');
+  document.getElementById('gender-female').classList.toggle('selected', g === 'female');
+}
+
+function calcBMI() {
+  const h = parseFloat(document.getElementById('bmi-height').value) / 100;
+  const w = parseFloat(document.getElementById('bmi-weight').value);
+  if (!h || !w || h <= 0) { showToast('Введите корректные значения'); return; }
+  const bmi = w / (h * h);
+  const rounded = Math.round(bmi * 10) / 10;
+  document.getElementById('bmi-value').textContent = rounded;
+
+  let category, color;
+  let markerPct;
+  if (bmi < 18.5) {
+    category = 'Недостаточный'; color = '#e67e22';
+    markerPct = (bmi / 18.5) * 45;
+  } else if (bmi < 25) {
+    category = 'Здоровый'; color = '#2ecc71';
+    markerPct = 45 + ((bmi - 18.5) / 6.5) * 17;
+  } else if (bmi < 30) {
+    category = 'Избыточный'; color = '#f39c12';
+    markerPct = 62 + ((bmi - 25) / 5) * 13;
+  } else {
+    category = 'Ожирение'; color = '#e74c3c';
+    markerPct = Math.min(95, 75 + ((bmi - 30) / 20) * 25);
+  }
+
+  document.getElementById('bmi-category').textContent = category;
+  document.getElementById('bmi-category').style.color = color;
+  document.getElementById('bmi-marker').style.left = markerPct + '%';
+}
+
+function saveBMI() {
+  const val = parseFloat(document.getElementById('bmi-value').textContent);
+  if (currentRegUser) {
+    currentRegUser.bmi = val;
+    const u = users.find(u => u.id === currentRegUser.id);
+    if (u) u.bmi = val;
+  }
+  showToast('BMI сохранён!');
+  goTo('page-participants');
+}
+
+// ========================= PARTICIPANTS LIST =========================
+function renderParticipants() {
+  filterParticipants();
+}
+
+function filterParticipants() {
+  const role = document.getElementById('p-filter-role').value;
+  const sortBy = document.getElementById('p-sort').value;
+  const search = document.getElementById('p-search').value.toLowerCase();
+
+  let list = users.filter(u => {
+    if (role && u.role !== role) return false;
+    if (search && !`${u.name} ${u.surname} ${u.email}`.toLowerCase().includes(search)) return false;
+    return true;
+  });
+
+  list.sort((a, b) => {
+    if (sortBy === 'name') return a.name.localeCompare(b.name);
+    if (sortBy === 'surname') return a.surname.localeCompare(b.surname);
+    if (sortBy === 'email') return a.email.localeCompare(b.email);
+    return 0;
+  });
+
+  document.getElementById('p-total').textContent = list.length;
+  const tbody = document.getElementById('p-tbody');
+  tbody.innerHTML = list.map(u => `
+    <tr>
+      <td>${u.name}</td>
+      <td>${u.surname}</td>
+      <td>${u.email}</td>
+      <td>${u.role}</td>
+    </tr>
+  `).join('');
+}
+
+// ========================= ADMIN LOGIN =========================
+function adminLogin() {
+  const login = document.getElementById('admin-login').value.trim();
+  const pass = document.getElementById('admin-password').value;
+  const err = document.getElementById('auth-error');
+  if (login === 'admin' && pass === 'admin') {
+    err.textContent = '';
+    document.getElementById('admin-login').value = '';
+    document.getElementById('admin-password').value = '';
+    goTo('page-admin-users');
+  } else {
+    err.textContent = 'Неверный логин или пароль';
+  }
+}
+
+function adminLogout() {
+  goTo('page-home');
+}
+
+// ========================= ADMIN USERS =========================
+function renderAdminUsers() {
+  filterAdminUsers();
+}
+
+function filterAdminUsers() {
+  const role = document.getElementById('a-filter-role').value;
+  const sortBy = document.getElementById('a-sort').value;
+  const search = document.getElementById('a-search').value.toLowerCase();
+
+  let list = users.filter(u => {
+    if (role && u.role !== role) return false;
+    if (search && !`${u.name} ${u.surname} ${u.email}`.toLowerCase().includes(search)) return false;
+    return true;
+  });
+
+  list.sort((a, b) => {
+    if (sortBy === 'name') return a.name.localeCompare(b.name);
+    if (sortBy === 'surname') return a.surname.localeCompare(b.surname);
+    if (sortBy === 'email') return a.email.localeCompare(b.email);
+    return 0;
+  });
+
+  document.getElementById('a-total').textContent = list.length;
+  const tbody = document.getElementById('a-tbody');
+  tbody.innerHTML = list.map(u => `
+    <tr>
+      <td>${u.name}</td>
+      <td>${u.surname}</td>
+      <td>${u.email}</td>
+      <td>${u.role}</td>
+      <td><button class="btn-edit" onclick="openEditUser(${u.id})">Edit</button></td>
+    </tr>
+  `).join('');
+}
+
+// ========================= ADMIN EDIT =========================
+function openEditUser(id) {
+  const u = users.find(u => u.id === id);
+  if (!u) return;
+  editingUserId = id;
+  document.getElementById('edit-email-display').textContent = u.email;
+  document.getElementById('edit-name').value = u.name;
+  document.getElementById('edit-surname').value = u.surname;
+  document.getElementById('edit-role').value = u.role;
+  document.getElementById('edit-password').value = '';
+  document.getElementById('edit-password2').value = '';
+  goTo('page-admin-edit');
+}
+
+function saveEditUser() {
+  const u = users.find(u => u.id === editingUserId);
+  if (!u) return;
+  const pass = document.getElementById('edit-password').value;
+  const pass2 = document.getElementById('edit-password2').value;
+  if (pass && pass !== pass2) { showToast('Пароли не совпадают'); return; }
+  u.name = document.getElementById('edit-name').value.trim() || u.name;
+  u.surname = document.getElementById('edit-surname').value.trim() || u.surname;
+  u.role = document.getElementById('edit-role').value;
+  if (pass) u.password = pass;
+  showToast('Изменения сохранены');
+  goTo('page-admin-users');
+}
+
+// ========================= ADD USER MODAL =========================
+function openAddModal() {
+  document.getElementById('newFirstName').value = '';
+  document.getElementById('newLastName').value = '';
+  document.getElementById('newEmail').value = '';
+  document.getElementById('newRole').value = 'Бегун';
+  document.getElementById('addUserModal').classList.add('open');
+}
+
+function closeAddModal() {
+  document.getElementById('addUserModal').classList.remove('open');
+}
+
+function saveNewUser() {
+  const name = document.getElementById('newFirstName').value.trim();
+  const surname = document.getElementById('newLastName').value.trim();
+  const email = document.getElementById('newEmail').value.trim();
+  const role = document.getElementById('newRole').value;
+  if (!name || !surname || !email) { showToast('Заполните все поля'); return; }
+  if (users.find(u => u.email === email)) { showToast('Email уже используется'); return; }
+  users.push({ id: nextId++, name, surname, email, password: 'default', role, gender: 'Мужской', country: 'Russia', dob: '1990-01-01', bmi: null });
+  closeAddModal();
+  showToast('Пользователь добавлен');
+  filterAdminUsers();
+}
+
+// Click outside modal to close
+document.getElementById('addUserModal').addEventListener('click', function(e) {
+  if (e.target === this) closeAddModal();
+});
+
+// ========================= TOAST =========================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ========================= INITIAL RENDER =========================
+calcBMI();
+</script>
+</body>
+</html>
